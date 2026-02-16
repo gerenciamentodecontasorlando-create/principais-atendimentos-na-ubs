@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UBS na Prática — Manejo + Tratamento Completo (Sem Abreviações)</title>
+  <style>
+    :root{
+      --bg:#070b14;
+      --card:#0c1222;
+      --panel:#0f1a33;
+      --muted:#9fb1d1;
+      --text:#eaf1ff;
+      --accent:#4aa3ff;
+      --accent2:#39f0c3;
+      --warn:#ffcc66;
+      --danger:#ff6b6b;
+      --ok:#7CFFB2;
+      --border:rgba(255,255,255,.10);
+      --shadow: 0 12px 35px rgba(0,0,0,.40);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background:
+        radial-gradient(1200px 700px at 20% 10%, rgba(74,163,255,.18), transparent 55%),
+        radial-gradient(900px 650px at 90% 30%, rgba(57,240,195,.14), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.03), transparent 40%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    header{
+      padding:26px 18px 10px;
+      max-width:1200px;
+      margin:0 auto;
+    }
+    .titlebar{
+      display:flex; gap:14px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap;
+    }
+    h1{
+      margin:0;
+      font-size: clamp(20px, 3.2vw, 34px);
+      letter-spacing:.2px;
+    }
+    .subtitle{
+      margin-top:8px;
+      color:var(--muted);
+      max-width:980px;
+      font-size: 14px;
+    }
+    .top-actions{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+    }
+    button{
+      border:1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      box-shadow: var(--shadow);
+      font-weight:700;
+      font-size:14px;
+    }
+    button:hover{ transform: translateY(-1px); }
+    .pillrow{ margin-top:10px; }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.18);
+      color: var(--muted);
+      font-size:12px;
+      margin:6px 6px 0 0;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:0 auto;
+      padding: 0 18px 40px;
+      display:grid;
+      grid-template-columns: 340px 1fr;
+      gap:16px;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid var(--border);
+      border-radius:18px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .sidebar{
+      position: sticky;
+      top: 12px;
+      align-self: start;
+      padding:14px;
+    }
+    .search{
+      width:100%;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.22);
+      padding:12px 12px;
+      color:var(--text);
+      outline:none;
+      margin-bottom:12px;
+      font-size:14px;
+    }
+    .nav a{
+      display:block;
+      padding:10px 12px;
+      border-radius:12px;
+      color:var(--text);
+      text-decoration:none;
+      border:1px solid transparent;
+      margin-bottom:8px;
+      background: rgba(0,0,0,.14);
+    }
+    .nav a:hover{
+      border-color: rgba(74,163,255,.45);
+      background: rgba(74,163,255,.10);
+    }
+    .mini{
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.18);
+      color: var(--muted);
+      font-size:12px;
+    }
+
+    main{ padding: 14px; }
+
+    section{
+      padding:16px;
+      border:1px solid var(--border);
+      border-radius:18px;
+      background: rgba(0,0,0,.16);
+      margin-bottom:14px;
+    }
+    h2{
+      margin:0 0 8px;
+      font-size:20px;
+      letter-spacing:.2px;
+    }
+    h3{ margin:14px 0 8px; font-size:16px; color:#d9e8ff; }
+    .muted{ color: var(--muted); }
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      margin-top:10px;
+    }
+    .box{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      border-radius:16px;
+      padding:12px;
+    }
+    ul{ margin:8px 0 0 18px; }
+    li{ margin:6px 0; }
+    .tag{
+      display:inline-block;
+      padding:4px 8px;
+      border-radius:999px;
+      font-size:12px;
+      border:1px solid var(--border);
+      background: rgba(74,163,255,.12);
+      margin-right:8px;
+    }
+    .tag.danger{ background: rgba(255,107,107,.12); }
+    .tag.warn{ background: rgba(255,204,102,.12); }
+    .tag.ok{ background: rgba(124,255,178,.10); }
+
+    .callout{
+      border-left:4px solid var(--accent);
+      padding:10px 12px;
+      margin-top:10px;
+      border-radius:12px;
+      background: rgba(74,163,255,.10);
+    }
+    .callout.danger{ border-left-color: var(--danger); background: rgba(255,107,107,.10); }
+    .callout.warn{ border-left-color: var(--warn); background: rgba(255,204,102,.10); }
+    .callout.ok{ border-left-color: var(--ok); background: rgba(124,255,178,.10); }
+
+    .algo{
+      border:1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(0,0,0,.16), rgba(0,0,0,.08));
+      border-radius:16px;
+      padding:12px;
+      margin-top:10px;
+    }
+    .algo .step{
+      padding:10px 10px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.03);
+      margin-top:8px;
+    }
+    .algo .step b{ color:#dff0ff; }
+
+    .rx{
+      font-family: var(--mono);
+      background: rgba(0,0,0,.28);
+      border:1px dashed rgba(255,255,255,.20);
+      padding:10px;
+      border-radius:14px;
+      overflow:auto;
+      margin-top:8px;
+      font-size: 13px;
+      white-space: pre-wrap;
+    }
+    .table{
+      width:100%;
+      border-collapse: collapse;
+      margin-top:10px;
+      overflow:hidden;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .table th, .table td{
+      text-align:left;
+      padding:10px 10px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      font-size:13px;
+      vertical-align:top;
+    }
+    .table th{
+      color:#dff0ff;
+      background: rgba(74,163,255,.10);
+    }
+    details{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.14);
+      border-radius:14px;
+      padding:10px 12px;
+      margin-top:10px;
+    }
+    summary{ cursor:pointer; font-weight:800; }
+    .kbd{
+      font-family: var(--mono);
+      font-size: 12px;
+      padding:2px 6px;
+      border:1px solid rgba(255,255,255,.16);
+      border-radius:8px;
+      background: rgba(0,0,0,.22);
+      color:#dff0ff;
+    }
+    footer{
+      max-width:1200px;
+      margin:0 auto;
+      padding: 0 18px 22px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* impressão / PDF */
+    @media print{
+      body{ background:#fff; color:#111; }
+      header, footer, .sidebar, .top-actions { display:none !important; }
+      .container{ grid-template-columns: 1fr; padding:0; margin:0; max-width:none; }
+      .card, section, .box{ box-shadow:none !important; }
+      section{ page-break-inside: avoid; }
+      .rx{ color:#111; background:#f7f7f7; border-color:#bbb; }
+      a{ color:#111; text-decoration:none; }
+      .table th{ background:#eee !important; color:#111; }
+    }
+
+    @media (max-width: 980px){
+      .container{ grid-template-columns: 1fr; }
+      .sidebar{ position: static; }
+      .grid{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="titlebar">
+    <div>
+      <h1>UBS na Prática — Manejo + Tratamento Completo (Sem Abreviações)</h1>
+      <div class="subtitle">
+        Guia em formato de aula para os casos mais frequentes na Atenção Primária. Inclui algoritmo de decisão, sinais de gravidade,
+        tratamento com dose, via, intervalo e duração, além de quando escalar e quando encaminhar.
+      </div>
+      <div class="pillrow">
+        <span class="pill">🩺 Rotina real de UBS</span>
+        <span class="pill">🧭 Fluxo e decisão</span>
+        <span class="pill">💊 Posologia por extenso</span>
+        <span class="pill">⚠️ Erros comuns</span>
+        <span class="pill">🖨️ PDF bonito</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button onclick="window.print()">🖨️ Gerar PDF (Imprimir)</button>
+      <button onclick="toggleAll(true)">➕ Abrir tudo</button>
+      <button onclick="toggleAll(false)">➖ Fechar tudo</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <aside class="card sidebar">
+    <input id="search" class="search" placeholder="Pesquisar (ex: 'metformina', 'faringite', 'losartana', 'corrimento')..." />
+    <nav class="nav" id="nav">
+      <a href="#intro">0) Abordagem UBS + Red Flags</a>
+      <a href="#hta">1) Hipertensão arterial</a>
+      <a href="#dm2">2) Diabetes mellitus tipo 2</a>
+      <a href="#ivaspadrao">3) Síndrome gripal / faringite / sinusite</a>
+      <a href="#asma">4) Asma / broncoespasmo</a>
+      <a href="#lombalgia">5) Dor lombar e dor musculoesquelética</a>
+      <a href="#saudemental">6) Ansiedade, depressão, insônia</a>
+      <a href="#saudedamulher">7) Corrimento vaginal e cervicite (abordagem sindrômica)</a>
+      <a href="#prenatal">8) Pré-natal de baixo risco (essencial)</a>
+      <a href="#pediatria">9) Pediatria: febre e diarreia (essencial)</a>
+      <a href="#checklists">10) Checklists rápidos (imprime e usa)</a>
+    </nav>
+    <div class="mini">
+      Dica: use <span class="kbd">Ctrl</span> + <span class="kbd">P</span> para gerar PDF pelo navegador.
+      Se quiser “cara de aplicativo”, depois eu transformo isso em PWA com salvamento e notas.
+    </div>
+  </aside>
+
+  <main class="card">
+    <div style="padding:14px">
+
+      <!-- INTRO -->
+      <section id="intro">
+        <h2>0) Abordagem UBS: o que faz você acertar mais e errar menos</h2>
+        <p class="muted">
+          UBS é **triagem inteligente + clínica objetiva + plano extremamente claro**.
+          A maioria dos erros acontece por: (1) não reconhecer gravidade, (2) prescrever sem duração, (3) não definir retorno.
+        </p>
+
+        <div class="grid">
+          <div class="box">
+            <h3>Triagem sempre (1 minuto)</h3>
+            <ul>
+              <li>Pressão arterial, frequência cardíaca, frequência respiratória, temperatura, saturação de oxigênio.</li>
+              <li>Glicemia capilar se: diabético, mal estar, confusão, sudorese, jejum prolongado, vômitos.</li>
+              <li>Identificar vulneráveis: gestante, idoso frágil, criança pequena, imunossuprimido.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>Red Flags (encaminha / reavalia já)</h3>
+            <ul>
+              <li><span class="tag danger">Respiratório:</span> dispneia importante, saturação baixa, cianose, confusão.</li>
+              <li><span class="tag danger">Cardíaco:</span> dor torácica típica, síncope, sudorese fria, hipotensão.</li>
+              <li><span class="tag danger">Neurológico:</span> déficit focal, rebaixamento de consciência, convulsão.</li>
+              <li><span class="tag danger">Infecção grave:</span> prostração extrema, sinais de sepse, desidratação importante.</li>
+              <li><span class="tag danger">Gineco/obst:</span> sangramento intenso, dor pélvica forte, gestante com PA alta + sintomas.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="algo">
+          <div><b>Fluxo UBS (prático):</b></div>
+          <div class="step"><b>Passo 1:</b> “Tem red flag?” → se sim, estabiliza e aciona rede (UPA/PA/SAMU conforme realidade).</div>
+          <div class="step"><b>Passo 2:</b> “É sindrômico comum?” (gripe, dor lombar, renovação de crônico, corrimento, ansiedade) → segue protocolo.</div>
+          <div class="step"><b>Passo 3:</b> Prescreve + orienta + define retorno (data e sinais de alarme).</div>
+        </div>
+
+        <div class="callout warn">
+          <b>Regra do retorno:</b> todo paciente sai com data de retorno ou critério claro (ex: “retornar em 7 dias ou antes se piorar”).
+          Isso reduz complicação e reduz “volta aleatória” no outro dia.
+        </div>
+      </section>
+
+      <!-- HTA -->
+      <section id="hta">
+        <h2>1) Hipertensão arterial (controle, ajuste e quando subir degrau)</h2>
+        <p class="muted">
+          O que mais aparece é: renovação de receita, pressão “alta no dia”, paciente que não toma direito e efeito colateral.
+        </p>
+
+        <details open>
+          <summary>✅ Diagnóstico e avaliação na UBS</summary>
+          <div class="grid">
+            <div class="box">
+              <h3>O que perguntar (para não cair em armadilha)</h3>
+              <ul>
+                <li>Como mede a pressão em casa? Tem aparelho? Técnica errada é comum.</li>
+                <li>Está usando anti-inflamatório, descongestionante nasal, estimulantes, álcool em excesso?</li>
+                <li>Tomou o remédio hoje? Parou por “tontura” ou “inchaço”?</li>
+                <li>Sintomas de gravidade: dor torácica, falta de ar, déficit neurológico, confusão, dor de cabeça intensa com visão turva.</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3>O que examinar</h3>
+              <ul>
+                <li>Repetir medida após 5 minutos de repouso. Manguito adequado.</li>
+                <li>Edema, estertores, sopros, frequência cardíaca.</li>
+                <li>Exame neurológico rápido se houver queixa compatível.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout danger">
+            <b>Alerta:</b> pressão muito elevada + sintomas (dor torácica, falta de ar, déficit neurológico, confusão, rebaixamento) é urgência.
+            UBS não “segura” isso para ajustar receita.
+          </div>
+        </details>
+
+        <details>
+          <summary>🧭 Algoritmo de manejo (prático)</summary>
+          <div class="algo">
+            <div class="step"><b>1)</b> Confirme medida correta + repita.</div>
+            <div class="step"><b>2)</b> Sem sintomas de gravidade → tratar como descontrole crônico: adesão, dieta, ajuste gradual.</div>
+            <div class="step"><b>3)</b> Checar fatores: anti-inflamatórios, excesso de sal, álcool, apneia do sono, estresse.</div>
+            <div class="step"><b>4)</b> Ajustar dose ou associar classe diferente.</div>
+            <div class="step"><b>5)</b> Reavaliar em 2 a 4 semanas (ou antes se muito alto).</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>💊 Tratamento completo (adulto) + quando escalar</summary>
+          <div class="box">
+            <h3>Medidas não farmacológicas (sempre)</h3>
+            <ul>
+              <li>Reduzir sal e ultraprocessados (o “sal escondido” é o vilão).</li>
+              <li>Atividade física regular, se possível.</li>
+              <li>Redução de peso quando houver excesso.</li>
+              <li>Parar tabagismo e reduzir álcool.</li>
+            </ul>
+
+            <h3>Esquemas comuns na UBS (exemplos didáticos)</h3>
+            <div class="rx">
+1) Hidroclorotiazida
+- 12,5 miligramas por via oral, uma vez ao dia.
+- Pode aumentar para 25 miligramas por via oral, uma vez ao dia.
+Cuidados: pode reduzir potássio e sódio; pode aumentar ácido úrico; atenção em desidratação.
+
+2) Losartana
+- 50 miligramas por via oral, uma vez ao dia.
+- Se necessário, pode ajustar para 50 miligramas por via oral, duas vezes ao dia.
+Cuidados: pode aumentar potássio; atenção em doença renal; não usar em gestação.
+
+3) Enalapril
+- 5 miligramas por via oral, duas vezes ao dia.
+- Se necessário, pode aumentar gradualmente para 10 miligramas por via oral, duas vezes ao dia.
+Cuidados: tosse, aumento de potássio; monitorar função renal; não usar em gestação.
+
+4) Amlodipina
+- 5 miligramas por via oral, uma vez ao dia.
+- Se necessário, pode aumentar para 10 miligramas por via oral, uma vez ao dia.
+Cuidados: edema de membros inferiores, rubor, cefaleia.
+            </div>
+
+            <h3>Quando associar (subir degrau)</h3>
+            <ul>
+              <li>Se após <b>quatro a seis semanas</b> com adesão comprovada e dose adequada a pressão seguir acima da meta → associar outra classe.</li>
+              <li>Associações clássicas: bloqueador do sistema renina-angiotensina + diurético tiazídico; ou + bloqueador do canal de cálcio.</li>
+            </ul>
+
+            <div class="callout warn">
+              <b>Erros comuns:</b> aumentar dose sem checar adesão; prescrever sem retorno; usar anti-inflamatório e “culpar o remédio da pressão”.
+            </div>
+
+            <div class="callout danger">
+              <b>Gestação:</b> não usar inibidor da enzima conversora de angiotensina nem bloqueador do receptor de angiotensina.
+              Se suspeita de gestação, mudar conduta e seguir protocolo obstétrico.
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>🧪 Exames que ajudam na UBS (quando disponíveis)</summary>
+          <div class="box">
+            <ul>
+              <li>Creatinina e potássio antes e após ajuste de bloqueador do sistema renina-angiotensina, quando possível.</li>
+              <li>Glicemia, perfil lipídico, exame de urina, conforme risco cardiovascular e comorbidades.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- DM2 -->
+      <section id="dm2">
+        <h2>2) Diabetes mellitus tipo 2 (controle e escalonamento)</h2>
+        <p class="muted">Na UBS, os três campos que mandam são: adesão, hipoglicemia e pé diabético.</p>
+
+        <details open>
+          <summary>✅ Manejo inicial (o que não pode faltar)</summary>
+          <div class="grid">
+            <div class="box">
+              <h3>Anamnese essencial</h3>
+              <ul>
+                <li>Adesão: toma todo dia? esquece? parou por diarreia?</li>
+                <li>Hipoglicemia: tremor, sudorese, confusão, desmaio.</li>
+                <li>Hiperglicemia: muita sede, urinar em excesso, perda de peso.</li>
+                <li>Pé diabético: feridas, dormência, dor, mudança de cor.</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3>Exame físico essencial</h3>
+              <ul>
+                <li>Peso, pressão arterial.</li>
+                <li>Exame dos pés: pele, unhas, pulsos, sensibilidade (se possível).</li>
+                <li>Desidratação e sinais de infecção se glicemia muito alta.</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>🧭 Algoritmo prático de conduta</summary>
+          <div class="algo">
+            <div class="step"><b>1)</b> Confirmar controle: glicemia capilar no dia + histórico e, quando possível, hemoglobina glicada.</div>
+            <div class="step"><b>2)</b> Se sintomas importantes + glicemias persistentemente muito elevadas + perda de peso → considerar descompensação grave e necessidade de avaliação especializada.</div>
+            <div class="step"><b>3)</b> Se descontrole leve a moderado: reforçar dieta, atividade e ajustar metformina.</div>
+            <div class="step"><b>4)</b> Reavaliar em 8 a 12 semanas após titulação.</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>💊 Tratamento completo (adulto) + quando trocar/associar</summary>
+          <div class="box">
+            <h3>Base não farmacológica</h3>
+            <ul>
+              <li>Plano alimentar: reduzir açúcar, bebidas adoçadas e ultraprocessados; aumentar fibras.</li>
+              <li>Atividade física regular (mesmo caminhada diária já muda o jogo).</li>
+              <li>Perda de peso quando houver excesso.</li>
+            </ul>
+
+            <div class="rx">
+Metformina (modelo clássico de titulação)
+- Iniciar com 500 miligramas por via oral, uma vez ao dia, junto à refeição, por 7 dias.
+- Se tolerar, aumentar para 500 miligramas por via oral, duas vezes ao dia, junto às refeições.
+- Se necessário e tolerado, aumentar gradualmente até 850 miligramas por via oral, duas vezes ao dia, conforme resposta e protocolo local.
+
+Principais efeitos adversos:
+- Náusea, diarreia, desconforto abdominal (geralmente melhora com titulação lenta e tomada com alimento).
+
+Quando intensificar:
+- Se após 8 a 12 semanas em dose adequada e adesão boa não houver controle,
+  considerar associação de segunda medicação conforme disponibilidade e perfil do paciente, e/ou encaminhamento conforme rede.
+
+Quando suspeitar gravidade / encaminhar:
+- Perda de peso importante, vômitos, desidratação, rebaixamento de consciência,
+  sinais de cetose, ou suspeita de diabetes mellitus tipo 1.
+            </div>
+
+            <details>
+              <summary>⚠️ Hipoglicemia: manejo simples e seguro</summary>
+              <div class="box">
+                <ul>
+                  <li><b>Paciente consciente:</b> oferecer carboidrato de rápida absorção e reavaliar em 15 minutos; depois alimentar com carboidrato de ação mais longa.</li>
+                  <li><b>Paciente com rebaixamento de consciência ou incapaz de ingerir:</b> tratar como urgência e acionar rede de emergência.</li>
+                </ul>
+              </div>
+            </details>
+
+            <div class="callout ok">
+              <b>Pé diabético:</b> qualquer ferida em diabético é “prioridade”. Avaliar infecção, perfusão e necessidade de encaminhamento.
+              Melhor prevenir do que tratar amputação.
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>🧪 Exames úteis (quando disponíveis)</summary>
+          <div class="box">
+            <ul>
+              <li>Hemoglobina glicada para controle.</li>
+              <li>Creatinina e exame de urina / albuminúria quando disponível.</li>
+              <li>Perfil lipídico e avaliação de risco cardiovascular.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- IVAS / FARINGITE / SINUSITE -->
+      <section id="ivaspadrao">
+        <h2>3) Síndrome gripal, faringite e sinusite (onde mais se erra com antibiótico)</h2>
+        <p class="muted">O objetivo é: reconhecer gravidade, tratar sintoma bem feito e usar antibiótico só quando tem cara de bactéria.</p>
+
+        <details open>
+          <summary>✅ Manejo por decisão (sem enrolação)</summary>
+          <div class="grid">
+            <div class="box">
+              <h3>Perguntas-chave</h3>
+              <ul>
+                <li>Quantos dias de sintomas?</li>
+                <li>Febre alta persistente por mais de 3 dias?</li>
+                <li>Falta de ar? dor torácica? saturação baixa?</li>
+                <li>Piora importante após melhora inicial (“dupla piora”)?</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3>Quando suspeitar pneumonia / gravidade</h3>
+              <ul>
+                <li>Dispneia importante, saturação baixa, taquipneia, prostração intensa.</li>
+                <li>Dor torácica pleurítica, estertores importantes.</li>
+                <li><span class="tag danger">Conduta:</span> encaminhar e investigar conforme rede.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="algo">
+            <div><b>Decisão prática:</b></div>
+            <div class="step"><b>1)</b> Se tem red flag → encaminhar.</div>
+            <div class="step"><b>2)</b> Se é quadro leve com poucos dias → suporte.</div>
+            <div class="step"><b>3)</b> Se quadro persiste, piora, ou tem critério clínico de bactéria → considerar antibiótico conforme protocolo local.</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>💊 Tratamento sintomático completo (adulto)</summary>
+          <div class="box">
+            <div class="rx">
+Suporte (adulto, exemplo didático):
+1) Hidratação oral frequente + repouso + alimentação leve.
+
+2) Analgésico e antitérmico:
+- Paracetamol 500 miligramas a 1.000 miligramas por via oral, a cada 6 a 8 horas, se dor ou febre.
+OU
+- Dipirona 500 miligramas a 1.000 miligramas por via oral, a cada 6 a 8 horas, se dor ou febre.
+
+3) Congestão nasal:
+- Lavagem nasal com solução salina várias vezes ao dia.
+- Evitar descongestionantes em hipertensos descompensados e em grupos de risco.
+
+Sinais de alarme para retorno imediato:
+- Falta de ar, piora progressiva, dor torácica, saturação baixa, confusão, desidratação.
+            </div>
+
+            <div class="callout warn">
+              <b>Erro clássico:</b> “dar antibiótico para melhorar rápido”. Em virose, antibiótico só dá efeito colateral.
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>🧠 Quando pensar em sinusite bacteriana (pistas clínicas)</summary>
+          <div class="box">
+            <ul>
+              <li>Sintomas nasais e faciais persistentes por mais de 10 dias sem melhora.</li>
+              <li>Piora após melhora inicial (dupla piora).</li>
+              <li>Secreção purulenta + dor facial intensa + febre alta.</li>
+            </ul>
+            <div class="callout warn">
+              Na suspeita, seguir protocolo local para antibioticoterapia e duração.
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- ASMA -->
+      <section id="asma">
+        <h2>4) Asma / broncoespasmo (crise na UBS)</h2>
+        <p class="muted">Aqui você tem que ser rápido: gravidade → broncodilatar → reavaliar → decidir encaminhamento.</p>
+
+        <details open>
+          <summary>✅ Avaliação de gravidade</summary>
+          <div class="grid">
+            <div class="box">
+              <h3>Pistas de crise moderada a grave</h3>
+              <ul>
+                <li>Dificuldade para falar frases completas.</li>
+                <li>Uso de musculatura acessória, tiragem, agitação ou sonolência.</li>
+                <li>Saturação de oxigênio baixa.</li>
+                <li>Silêncio auscultatório é sinal de perigo.</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3>Conduta imediata na UBS</h3>
+              <ul>
+                <li>Oxigênio se saturação de oxigênio estiver baixa.</li>
+                <li>Broncodilatador de curta ação por via inalatória conforme disponibilidade.</li>
+                <li>Reavaliar em curto intervalo; se não melhorar, encaminhar.</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>💊 Tratamento (modelo didático por extenso)</summary>
+          <div class="box">
+            <div class="rx">
+Broncodilatador de curta ação:
+- Salbutamol por via inalatória, em dispositivo dosimetrado com espaçador, conforme protocolo local e gravidade.
+  (A dose e o número de aplicações variam conforme protocolo do serviço.)
+
+Corticosteroide sistêmico (quando indicado):
+- Prednisona por via oral, dose baseada em peso e gravidade, por 5 a 7 dias, conforme protocolo local.
+
+Encaminhar:
+- Se saturação de oxigênio baixa, esforço respiratório importante, sonolência,
+  sinais de fadiga respiratória, ou ausência de resposta após broncodilatação inicial.
+            </div>
+            <div class="callout danger">
+              <b>Não melhorou rápido?</b> Não negocia: encaminha.
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- LOMBALGIA -->
+      <section id="lombalgia">
+        <h2>5) Dor lombar e dor musculoesquelética (muito comum)</h2>
+        <p class="muted">Separar dor mecânica comum das red flags é o que evita desastre.</p>
+
+        <details open>
+          <summary>✅ Red flags (se tiver, muda a conduta)</summary>
+          <div class="box">
+            <ul>
+              <li>Febre, perda de peso, história de câncer, imunossupressão.</li>
+              <li>Trauma importante, osteoporose.</li>
+              <li>Déficit neurológico progressivo, anestesia em sela, retenção urinária ou incontinência.</li>
+              <li>Dor noturna intensa e progressiva sem explicação.</li>
+            </ul>
+            <div class="callout danger">
+              <b>Se houver red flag:</b> encaminhar e investigar.
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>💊 Tratamento conservador completo (adulto, sem red flags)</summary>
+          <div class="box">
+            <ul>
+              <li>Evitar repouso absoluto prolongado; manter movimento dentro do tolerável.</li>
+              <li>Calor local, alongamento leve e retorno gradual à atividade.</li>
+            </ul>
+
+            <div class="rx">
+Analgésicos (adulto, exemplo didático):
+- Paracetamol 500 miligramas a 1.000 miligramas por via oral, a cada 6 a 8 horas, por até 3 a 5 dias, se necessário.
+OU
+- Dipirona 500 miligramas a 1.000 miligramas por via oral, a cada 6 a 8 horas, por até 3 a 5 dias, se necessário.
+
+Anti-inflamatórios:
+- Usar com cautela e conforme protocolo local, principalmente em idosos, hipertensos descompensados, doença renal,
+  gastrite/úlcera e uso de anticoagulantes.
+
+Retorno:
+- Reavaliar em 7 dias se não houver melhora.
+- Retornar antes se aparecer fraqueza, dormência importante, febre, ou piora progressiva.
+            </div>
+
+            <div class="callout warn">
+              <b>Erro comum:</b> anti-inflamatório “solto” para todo mundo. Em hipertenso e renal, isso vira bomba.
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- SAUDE MENTAL -->
+      <section id="saudemental">
+        <h2>6) Ansiedade, depressão e insônia (cresceu muito na UBS)</h2>
+        <p class="muted">O segredo: avaliar risco, tratar com plano, revisar em tempo certo e não perpetuar remédio sem acompanhamento.</p>
+
+        <details open>
+          <summary>✅ Avaliação segura (inclui risco)</summary>
+          <div class="grid">
+            <div class="box">
+              <h3>Perguntas essenciais</h3>
+              <ul>
+                <li>Tempo de sintomas e impacto funcional (trabalho, sono, apetite).</li>
+                <li>Uso de álcool, estimulantes e outras substâncias.</li>
+                <li>História de transtorno bipolar (episódios de euforia, pouca necessidade de sono) antes de antidepressivo.</li>
+                <li><b>Risco:</b> pensou em se machucar ou morrer? tem plano? tem meio disponível?</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3>Encaminhar com urgência</h3>
+              <ul>
+                <li>Ideação suicida com plano, tentativa recente, psicose, agitação grave.</li>
+                <li>Risco para terceiros, intoxicação, abstinência grave.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout warn">
+            UBS não precisa resolver tudo, mas precisa **identificar risco** e **garantir rede**.
+          </div>
+        </details>
+
+        <details>
+          <summary>💊 Tratamento por extenso (antidepressivos) + quando ajustar</summary>
+          <div class="box">
+            <h3>Base (sempre)</h3>
+            <ul>
+              <li>Psicoeducação: melhora é gradual (semanas).</li>
+              <li>Higiene do sono: rotina, reduzir telas, evitar cafeína à tarde.</li>
+              <li>Atividade física e agenda estruturada.</li>
+              <li>Retorno programado: em 2 a 4 semanas para avaliar resposta e efeitos adversos.</li>
+            </ul>
+
+            <div class="rx">
+Exemplos didáticos de inibidores seletivos da recaptação de serotonina (ajustar conforme protocolo local):
+
+Sertralina
+- Iniciar com 25 miligramas a 50 miligramas por via oral, uma vez ao dia.
+- Se tolerar e não houver resposta suficiente, aumentar gradualmente em intervalos de 1 a 2 semanas, conforme avaliação clínica.
+- Reavaliar resposta em 4 a 6 semanas em dose terapêutica.
+
+Fluoxetina
+- Iniciar com 20 miligramas por via oral, uma vez ao dia.
+- Reavaliar em 4 a 6 semanas; ajustar conforme resposta e tolerância.
+
+Duração:
+- Após melhora, manter tratamento por pelo menos 6 a 12 meses para reduzir recaída, com acompanhamento.
+
+Quando trocar ou encaminhar:
+- Se após 6 a 8 semanas em dose terapêutica e adesão adequada não houver melhora clinicamente relevante,
+  considerar troca, associação conforme protocolo local, ou encaminhamento.
+            </div>
+
+            <div class="callout danger">
+              <b>Evitar uso prolongado e automático de benzodiazepínicos</b> sem plano de redução, devido a dependência, quedas e piora cognitiva em idosos.
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>😴 Insônia: manejo prático (sem depender de “tarja preta”)</summary>
+          <div class="box">
+            <ul>
+              <li>Horário fixo para dormir e acordar.</li>
+              <li>Quarto escuro, frio e silencioso.</li>
+              <li>Sem telas por pelo menos 60 minutos antes de dormir.</li>
+              <li>Se não dormir em 20 a 30 minutos, levantar e fazer algo calmo, depois voltar.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- SAUDE DA MULHER -->
+      <section id="saudedamulher">
+        <h2>7) Corrimento vaginal e cervicite (abordagem sindrômica)</h2>
+        <p class="muted">Diferenciar vaginose, candidíase e possível infecção sexualmente transmissível evita tratamento errado e recorrência.</p>
+
+        <details open>
+          <summary>✅ Diferenciação clínica + sinais de alarme</summary>
+          <div class="grid">
+            <div class="box">
+              <h3>Padrões típicos</h3>
+              <ul>
+                <li><b>Vaginose bacteriana:</b> corrimento acinzentado, odor forte, piora após relação.</li>
+                <li><b>Candidíase:</b> prurido intenso, corrimento branco grumoso, vulva irritada.</li>
+                <li><b>Cervicite / infecção sexualmente transmissível:</b> dor pélvica, sangramento pós-coito, secreção purulenta, disúria.</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3>Sinais de alarme</h3>
+              <ul>
+                <li>Febre, dor pélvica intensa, vômitos, mal estado geral.</li>
+                <li>Suspeita de doença inflamatória pélvica.</li>
+                <li>Gestante com sintomas relevantes.</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>💊 Tratamento por extenso (modelos clássicos; alinhar com protocolo local)</summary>
+          <div class="box">
+            <div class="rx">
+Vaginose bacteriana
+- Metronidazol 500 miligramas por via oral, duas vezes ao dia, por 7 dias.
+Cuidados: evitar álcool durante o uso e por pelo menos 24 a 48 horas após, conforme orientação local.
+
+Candidíase vulvovaginal
+- Fluconazol 150 miligramas por via oral, dose única, quando não gestante e sem contraindicações.
+OU
+- Antifúngico tópico vaginal conforme disponibilidade, seguindo orientação de uso do produto.
+
+Suspeita de infecção sexualmente transmissível / cervicite
+- Seguir abordagem sindrômica e protocolo municipal, incluindo tratamento de parceiros quando indicado,
+  e priorizar testagem e rastreio conforme rede local.
+
+Retorno
+- Reavaliar em 7 a 10 dias se persistência.
+- Recorrência frequente → revisar diagnóstico, adesão, reinfecção e fatores predisponentes.
+            </div>
+
+            <div class="callout warn">
+              <b>Erro comum:</b> tratar corrimento “no chute” sem olhar padrão e sem orientar retorno.
+              UBS ganha muito com reavaliação programada.
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- PRENATAL -->
+      <section id="prenatal">
+        <h2>8) Pré-natal de baixo risco (o essencial do essencial)</h2>
+        <details open>
+          <summary>✅ O que fazer em toda consulta</summary>
+          <div class="box">
+            <ul>
+              <li>Pressão arterial, peso, avaliação de edema.</li>
+              <li>Altura uterina e batimentos cardiofetais conforme idade gestacional.</li>
+              <li>Orientar sinais de alarme: sangramento, perda de líquido, dor forte, cefaleia intensa com visão turva, redução de movimentos fetais (mais adiante).</li>
+              <li>Vacinas e suplementações conforme protocolo.</li>
+              <li>Exames de rotina conforme calendário local.</li>
+            </ul>
+            <div class="callout danger">
+              <b>Se pressão arterial elevada com sintomas</b> (cefaleia intensa, visão turva, dor epigástrica) → urgência obstétrica.
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- PEDIATRIA -->
+      <section id="pediatria">
+        <h2>9) Pediatria: febre e diarreia (onde mora a segurança)</h2>
+
+        <details open>
+          <summary>✅ Febre: o que muda conduta</summary>
+          <div class="box">
+            <ul>
+              <li>Idade da criança (criança pequena exige mais cautela).</li>
+              <li>Estado geral: prostração, irritabilidade extrema, letargia, recusa alimentar.</li>
+              <li>Sinais respiratórios e desidratação.</li>
+              <li>Rigidez de nuca, manchas roxas/petequiais, convulsão: urgência.</li>
+            </ul>
+
+            <div class="rx">
+Antitérmicos em pediatria são calculados por peso e por protocolo local.
+
+Exemplos didáticos (para entendimento do conceito, não para automedicação):
+- Paracetamol por via oral: dose em miligramas por quilograma de peso corporal, respeitando intervalo e dose máxima diária.
+- Dipirona por via oral: dose em miligramas por quilograma de peso corporal, respeitando intervalo e dose máxima diária.
+
+Se criança está prostrada, desidratada, com dificuldade respiratória, ou com sinais neurológicos → encaminhar.
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>✅ Diarreia: manejo prático e seguro</summary>
+          <div class="box">
+            <ul>
+              <li>Objetivo principal: evitar e tratar desidratação.</li>
+              <li>Reidratação oral com sais de reidratação oral, em pequenas quantidades frequentes.</li>
+              <li>Manter alimentação; evitar jejum prolongado.</li>
+              <li>Encaminhar se: sangue nas fezes, vômitos incoercíveis, letargia, sinais de desidratação moderada a grave.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- CHECKLISTS -->
+      <section id="checklists">
+        <h2>10) Checklists rápidos (pra imprimir e usar)</h2>
+
+        <details open>
+          <summary>📌 Checklist de receita segura (evita erro)</summary>
+          <div class="box">
+            <ul>
+              <li>Nome do medicamento + dose + via + intervalo + duração.</li>
+              <li>Orientação de como tomar (com alimento? de manhã?).</li>
+              <li>Principais efeitos adversos para o paciente reconhecer.</li>
+              <li>Data de retorno ou critério claro.</li>
+              <li>Sinais de alarme para voltar antes.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>⚠️ “Top 10” motivos de retorno por erro na UBS</summary>
+          <div class="box">
+            <ol style="margin:8px 0 0 18px;">
+              <li>Prescrição sem duração (paciente toma “até acabar”).</li>
+              <li>Sem retorno programado.</li>
+              <li>Antibiótico em quadro viral.</li>
+              <li>Anti-inflamatório em hipertenso descompensado / renal.</li>
+              <li>Não checar adesão antes de aumentar dose.</li>
+              <li>Não orientar sinais de alarme.</li>
+              <li>Não revisar medicamentos “por fora” (auto-medicação).</li>
+              <li>Não avaliar risco em saúde mental.</li>
+              <li>Não examinar pés em diabético.</li>
+              <li>Não repetir medida de pressão com técnica correta.</li>
+            </ol>
+          </div>
+        </details>
+
+        <div class="callout ok">
+          Quer que isso vire um **manualzinho BTX**? Eu posso colocar “modo prova” e “modo consulta”, e um botão que gera um PDF só do tema que tu escolheu.
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<footer>
+  <b>Nota de segurança:</b> conteúdo educacional para prática na Atenção Primária.
+  Ajustar a protocolos municipais e características do paciente (gestante, idoso, insuficiência renal/hepática, alergias).
+  Em gravidade, priorizar rede de urgência.
+</footer>
+
+<script>
+  const search = document.getElementById('search');
+  search.addEventListener('input', () => {
+    const q = search.value.trim().toLowerCase();
+    const sections = document.querySelectorAll('main section');
+    sections.forEach(sec => {
+      const text = sec.innerText.toLowerCase();
+      sec.style.display = text.includes(q) ? '' : 'none';
+    });
+  });
+
+  function toggleAll(open){
+    document.querySelectorAll('details').forEach(d => d.open = open);
+  }
+</script>
+
+</body>
+</html>
